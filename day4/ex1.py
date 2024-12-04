@@ -7,7 +7,7 @@ def process_data(grid, pattern="XMAS"):
     result = [['.' for _ in range(Ncols)] for _ in range(Nrows)]
     count = 0
     
-    # Identofy patterns and add them to the result grid
+    # Identify patterns and add them to the result grid
     # Horizontal (left-to-right)
     for r in range(Nrows):
         for c in range(Ncols - pattern_len + 1):
@@ -66,7 +66,7 @@ def process_data(grid, pattern="XMAS"):
     # Convert result back to a list of strings for display
     return [''.join(row) for row in result]
 
-with open("day4/sample.txt", "r") as file:
+with open("data.txt", "r") as file:
     lines = file.read().splitlines()
 
 # Process the grid
