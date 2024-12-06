@@ -5,18 +5,11 @@ with open("day6/data.txt", "r") as file:
 Nrows, Ncols = len(data), len(data[0])
 
     
-def patrolling_with_loop_control(data):
+def patrolling_with_loop_control(data, init_position):
     
      N_visited_pos = 1
      visited_entry = {}
-    
-     # Get initial guard position
-     for i in range(Nrows):
-         for j in range(Ncols):
-             if data[i][j] == "^": 
-                 init_position = [i, j]
-                 visited_entry[tuple(init_position)] = (init_position, 0) 
-                 break
+     visited_entry[tuple(init_position)] = (init_position, 0) 
      
      directions = [[-1,0], [0,1], [1, 0], [0, -1]]
      direction_indx = 0
@@ -42,12 +35,7 @@ def patrolling_with_loop_control(data):
                  return N_visited_pos, visited_entry, True
              position = new_pos
              
-
-# test adding an obstacle to sample to get a loop
-# data[6][3] = "#"
-# N_visited_pos, visited_entry, is_loop  = patrolling_with_loop_control(data)  
-# print(is_loop)    
-
+             
 # Count different loop options
 loop_count = 0
 
@@ -62,8 +50,10 @@ for i in range(Nrows):
      for j in range(Ncols):
          if [i, j] != init_position:
              old_symbol = data[i][j]
+             if old_symbol== "#": 
+                 continue
              data[i][j] = "#"
-             N_visited_pos, visited_entry, is_loop  = patrolling_with_loop_control(data)  
+             N_visited_pos, visited_entry, is_loop  = patrolling_with_loop_control(data, init_position)  
              data[i][j] = old_symbol
              if is_loop: loop_count +=1
 
