@@ -60,12 +60,3 @@ for i in range(Nrows):
 print(loop_count)
              
      
-    
-
-                 
-
-
-
-
-    
-    
