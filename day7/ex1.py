@@ -1,5 +1,5 @@
 
-with open("day7/data.txt", "r") as file:
+with open("day7/dataRaph.txt", "r") as file:
     data = file.read().splitlines()
   
 equations_val = []
@@ -24,6 +24,7 @@ for i in range(len(equations_val)):
         candidates_tree = candidates_tmp
     if equations_val[i] in candidates_tree:
         res += equations_val[i]
+        print(equations_val[i])
 
 print(res)
         

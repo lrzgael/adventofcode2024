@@ -17,17 +17,17 @@ def concatenation_operator(a,b):
 
 res = 0
 for i in range(len(equations_val)):
+    equation_val = equations_val[i]
     candidates_tree = [equations_numbers[i][0]]
     for j in range(1,len(equations_numbers[i])):
         number_curr = equations_numbers[i][j]
         candidates_tmp = []
         for number in candidates_tree:
-            candidates_tmp.append(number+number_curr)
-            candidates_tmp.append(number*number_curr)
-            candidates_tmp.append(concatenation_operator(number, number_curr))
+            candidates_value = [number+number_curr, number*number_curr, concatenation_operator(number, number_curr)]
+            candidates_tmp.extend(val for val in candidates_value if val <= equation_val)
         candidates_tree = candidates_tmp
-    if equations_val[i] in candidates_tree:
-        res += equations_val[i]
+    if equation_val in candidates_tree:
+        res += equation_val
 
 print(res)
         
