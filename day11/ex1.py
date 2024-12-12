@@ -8,7 +8,7 @@ class BlinkingAndMagicalStones:
     
     def __init__(self, stones):
         self.stones = stones
-        self.known_stones = {}
+        self.known_stones = {} # stock known result of self.blink(stone, Nblinks) couples
 
     def blink(self, stone, Nblinks):
         # Return Nstones = number of stones resulting after Nblinks
@@ -51,4 +51,4 @@ class BlinkingAndMagicalStones:
             return Nblocks
                 
 myclass = BlinkingAndMagicalStones(stones)
-print(myclass.counting_stones(75))
+print(myclass.counting_stones(100))
