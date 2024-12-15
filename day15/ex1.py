@@ -12,7 +12,7 @@ class WarehouseWoes():
     def get_robot_position(self):
         for i in range(self.Nrows):
             for j in range(self.Ncols):
-                if grid[i][j] == "@":
+                if self.grid[i][j] == "@":
                     return (i, j)
         
     def apply_instructions(self):
@@ -31,7 +31,6 @@ class WarehouseWoes():
                 direction = [0, -1]
                 
             newposition =  [x + y for x, y in zip(position, direction)]
-            test = 1
             
             if self.grid[newposition[0]][newposition[1]] == '.':
                 position = newposition
