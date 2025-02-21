@@ -4,7 +4,7 @@ with open("day1_input.txt", "r") as file:
     # content = file.read()
     lines = file.readlines()
 
-# Parse the data into a list of lists
+# Parse the data into a structured list of lists
 data = [list(map(int, line.split())) for line in lines]
 
 # Split into two separate lists
