@@ -7,7 +7,7 @@ with open("day1_input.txt", "r") as file:
 # Parse the data into a structured list of lists
 data = [list(map(int, line.split())) for line in lines]
 
-# Split into two different lists
+# Split into two different lists - ceci est un test
 list1 = [row[0] for row in data]
 list2 = [row[1] for row in data]
 
